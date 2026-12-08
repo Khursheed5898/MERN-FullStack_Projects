@@ -1,16 +1,29 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { loginUser, registerUser } from "../services/api";
+import { loginUser, registerUser, wakeUpBackend } from "../services/api";
 import "../styles/Auth.css";
 
 function AuthPage({ onLogin }) {
   const [isLogin, setIsLogin] = useState(true);
   const [error, setError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
   const navigate = useNavigate();
+
+  useEffect(() => {
+    wakeUpBackend();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isLoading) return;
     setError("");
+    setStatusMessage("");
+    setIsLoading(true);
+
+    const slowTimer = setTimeout(() => {
+      setStatusMessage("Waking up server, this may take a few seconds...");
+    }, 4000);
 
     const formData = new FormData(e.target);
     const email = formData.get("email");
@@ -64,6 +77,8 @@ function AuthPage({ onLogin }) {
       } else if (err.response?.status === 500) {
         const bodyText = typeof err.response?.data === 'string' ? err.response.data.slice(0, 80) : '';
         serverError = `Backend Server Error (500)${bodyText ? ': ' + bodyText : '. Check backend server logs.'}`;
+      } else if (err.code === "ECONNABORTED") {
+        serverError = "Request timed out while waiting for the server. Please try again.";
       } else if (err.message && err.message.includes("Network Error")) {
         serverError = "Network Error: Cannot connect to backend server. Make sure the backend on Render/Local is running and reachable.";
       } else if (err.message) {
@@ -72,6 +87,10 @@ function AuthPage({ onLogin }) {
         serverError = "Unknown error occurred. Please check browser console for details.";
       }
       setError(serverError);
+    } finally {
+      clearTimeout(slowTimer);
+      setIsLoading(false);
+      setStatusMessage("");
     }
   };
 
@@ -131,9 +150,16 @@ function AuthPage({ onLogin }) {
             />
           </div>
 
-          <button type="submit" className="auth-btn">
-            {isLogin ? "Login" : "Register"}
+          <button type="submit" className="auth-btn" disabled={isLoading}>
+            {isLoading
+              ? isLogin
+                ? "Logging in..."
+                : "Creating account..."
+              : isLogin
+              ? "Login"
+              : "Register"}
           </button>
+          {statusMessage && <p className="auth-status-hint">{statusMessage}</p>}
         </form>
 
           <div className="auth-footer">

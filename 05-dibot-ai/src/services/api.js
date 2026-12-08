@@ -9,6 +9,7 @@ const getBaseURL = () => {
 
 const api = axios.create({
   baseURL: getBaseURL(),
+  timeout: 60000,
   headers: { "Content-Type": "application/json" },
 });
 
@@ -20,6 +21,14 @@ api.interceptors.request.use((config) => {
   }
   return config;
 });
+
+/**
+ * Fire-and-forget health ping to wake up cold-starting backend (e.g. Render free tier)
+ * before the user submits login/register.
+ */
+export const wakeUpBackend = () => {
+  api.get("/health", { timeout: 60000 }).catch(() => {});
+};
 
 export const loginUser = (email, password) => api.post("/auth/login", { email, password });
 export const registerUser = (username, email, password) => api.post("/auth/register", { username, email, password });

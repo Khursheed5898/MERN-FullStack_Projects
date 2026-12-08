@@ -416,3 +416,17 @@
     font-size: 0.75rem !important;
   }
 }
+
+.auth-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.auth-status-hint {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #93c5fd;
+  letter-spacing: 0.2px;
+}

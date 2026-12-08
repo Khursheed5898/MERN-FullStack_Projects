@@ -6,6 +6,7 @@ import DebatePage from "./pages/DebatePage";
 import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
 import DebateModal from "./components/DebateModal";
+import { wakeUpBackend } from "./services/api";
 
 function App() {
   const [user, setUser] = useState(null);
@@ -13,6 +14,7 @@ function App() {
   const [resetDebateKey, setResetDebateKey] = useState(0); // To force re-render components if needed
 
   useEffect(() => {
+    wakeUpBackend();
     const savedUser = localStorage.getItem("user");
     if (savedUser) {
       setUser(JSON.parse(savedUser));

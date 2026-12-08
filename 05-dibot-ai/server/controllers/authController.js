@@ -11,17 +11,20 @@ export const register = async (req, res) => {
 
     const cleanUsername = username.trim();
     const cleanEmail = email.trim().toLowerCase();
+    const escapedUsername = cleanUsername.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    // Check if email already exists
-    const existingEmail = await User.findOne({ email: cleanEmail });
+    // Check email and username in parallel
+    const [existingEmail, existingUsername] = await Promise.all([
+      User.findOne({ email: cleanEmail }).lean(),
+      User.findOne({
+        username: { $regex: new RegExp(`^${escapedUsername}$`, 'i') }
+      }).lean(),
+    ]);
+
     if (existingEmail) {
       return res.status(400).json({ message: 'An account with this email already exists. Please log in.' });
     }
 
-    // Check if username already exists
-    const existingUsername = await User.findOne({ 
-      username: { $regex: new RegExp(`^${cleanUsername}$`, 'i') } 
-    });
     if (existingUsername) {
       return res.status(400).json({ 
         message: `The username "${cleanUsername}" is already taken. Please choose another name.` 
