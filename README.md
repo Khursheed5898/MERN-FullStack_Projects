@@ -80,7 +80,6 @@ For full setup, environment configuration, and deployment instructions, see [`05
 
 ## 👤 Author & Interview Contact
 - **Developer:** [Khursheed Alam](https://khursheed4k.vercel.app)
-- **Portfolio:** [khursheed4k.vercel.app](https://khursheed4k.vercel.app)
 - **LinkedIn:** [Khursheed Alam](https://www.linkedin.com/in/khursheed-alam-51a76121b)
 - **GitHub:** [@Khursheed5898](https://github.com/Khursheed5898)
 - **Email (Code Walkthrough Requests):** `khursheed5898@gmail.com`
