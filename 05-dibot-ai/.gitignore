@@ -5,6 +5,7 @@ node_modules
 *.local
 dist
 build
+.vite
 .DS_Store
 *.log
 *.pem

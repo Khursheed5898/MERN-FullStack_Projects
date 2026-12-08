@@ -4,6 +4,13 @@ import axios from 'axios';
 import Groq from 'groq-sdk';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import dns from 'dns';
+
+try {
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+} catch {
+  // Ignore
+}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '.env') });
@@ -46,7 +53,7 @@ async function runTests() {
   }
 
   // 3. Test Groq AI
-  const testModel = process.env.GROQ_MODEL || "llama-3.3-70b-versatile";
+  const testModel = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
   console.log(`\n${colors.cyan}[3/4] Testing Groq AI Integration (${testModel})...${colors.reset}`);
   try {
     const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });

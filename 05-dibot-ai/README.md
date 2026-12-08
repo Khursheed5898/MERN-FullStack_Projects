@@ -95,7 +95,7 @@ JWT_SECRET=your_secure_jwt_secret_here
 # AI Service Keys (Provide either or both)
 GEMINI_API_KEY=your_gemini_api_key_here
 GROQ_API_KEY=your_groq_api_key_here
-GROQ_MODEL=llama-3.3-70b-versatile
+GROQ_MODEL=openai/gpt-oss-120b
 ```
 
 *(Note: The server will read root `.env` or fallback to `server/.env` automatically).*

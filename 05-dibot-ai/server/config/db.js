@@ -4,7 +4,7 @@ import dns from 'dns';
 try {
   dns.setServers(['8.8.8.8', '1.1.1.1']);
 } catch {
-  // Ignore
+  // Ignore if running in an environment where setting DNS servers is restricted
 }
 
 // Disable buffering so that database errors are thrown immediately
