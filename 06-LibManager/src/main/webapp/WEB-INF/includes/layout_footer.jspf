@@ -1,0 +1,81 @@
+        </main>
+    </div>
+</div>
+<script>
+var _themeTimer = null;
+function updateDayNightLabel(theme) {
+    var lbl = document.getElementById('dnLabel');
+    if (lbl) lbl.textContent = (theme === 'light') ? 'Day' : 'Night';
+}
+
+function toggleLmsTheme() {
+    var root = document.documentElement;
+    var cur = root.getAttribute('data-theme') || 'saas';
+    var next = cur === 'saas' ? 'light' : 'saas';
+    root.classList.add('theme-slow-transition');
+    clearTimeout(_themeTimer);
+    _themeTimer = setTimeout(function() {
+        root.classList.remove('theme-slow-transition');
+    }, 850);
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('lms-theme', next);
+    updateDayNightLabel(next);
+}
+
+function toggleManualNav() {
+    var isOpen = document.documentElement.classList.toggle('sidebar-manual-open');
+    localStorage.setItem('lms-nav-open', isOpen ? '1' : '0');
+    updateEdgeArrow();
+}
+
+function updateEdgeArrow() {
+    var btn = document.getElementById('navEdgeSlider');
+    if (!btn) return;
+    var isOpen = document.documentElement.classList.contains('sidebar-manual-open');
+    btn.innerHTML = isOpen ? '&laquo;' : '&raquo;';
+}
+
+// Smooth page exit & card click feedback
+document.addEventListener('DOMContentLoaded', function() {
+    updateDayNightLabel(document.documentElement.getAttribute('data-theme') || 'saas');
+    updateEdgeArrow();
+    requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+            document.documentElement.classList.remove('nav-no-anim');
+        });
+    });
+
+    document.querySelectorAll('.saas-stat-card, .kpi-card, .bk-anim-card').forEach(function(card, idx) {
+        if (!card.style.animationDelay) {
+            card.style.animationDelay = (idx * 60) + 'ms';
+        }
+        card.addEventListener('animationend', function() {
+            card.classList.add('bk-revealed');
+        });
+        card.addEventListener('click', function(e) {
+            if (e.target.closest('a, button, input, select')) return;
+            document.querySelectorAll('.saas-stat-card.selected').forEach(function(s) {
+                s.classList.remove('selected');
+            });
+            card.classList.add('selected');
+        });
+    });
+    // Old Page fade-out (150ms) on navigation link click
+    document.querySelectorAll('.nav-links a, .sidebar-footer a').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+            var href = link.getAttribute('href');
+            if (!href || href.startsWith('#') || href.startsWith('javascript:') || link.target === '_blank') return;
+            e.preventDefault();
+            var content = document.querySelector('.content-wrap');
+            if (content) {
+                content.classList.add('saas-page-exit');
+                setTimeout(function() { window.location.href = href; }, 140);
+            } else {
+                window.location.href = href;
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>

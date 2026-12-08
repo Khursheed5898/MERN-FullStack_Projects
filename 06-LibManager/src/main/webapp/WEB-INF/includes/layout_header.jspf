@@ -1,0 +1,144 @@
+<%@ page import="com.library.servlet.RoleUtil" %>
+<%
+    String _ctx = request.getContextPath();
+    String _user = (String) session.getAttribute("username");
+    String _fullName = (String) session.getAttribute("fullName");
+    if (_fullName == null || _fullName.isEmpty()) _fullName = _user;
+    String _role = RoleUtil.getRole(session);
+    int _unread = request.getAttribute("unreadNotifCount") != null ? (Integer) request.getAttribute("unreadNotifCount") : 0;
+    String _pageTitle = request.getAttribute("pageTitle") != null ? (String) request.getAttribute("pageTitle") : "LibManager LMS";
+    String _activeNav = request.getAttribute("activeNav") != null ? (String) request.getAttribute("activeNav") : "";
+    String _msg = request.getParameter("msg");
+    String _err = request.getParameter("error");
+%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= RoleUtil.esc(_pageTitle) %> - Library Manager 2026</title>
+    <link rel="stylesheet" href="<%= _ctx %>/style.css?v=20261208-26">
+    <script>
+        (function() {
+            var r = document.documentElement;
+            r.classList.add('nav-no-anim');
+            var t = localStorage.getItem('lms-theme') || 'saas';
+            if (t === 'glass') t = 'saas';
+            r.setAttribute('data-theme', t);
+            if (localStorage.getItem('lms-nav-open') !== '0') {
+                r.classList.add('sidebar-manual-open');
+            }
+        })();
+    </script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="lmsSidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">L</div>
+            <div class="brand-text">
+                <h3>Library Manager 2026</h3>
+                <span>Digital Library Platform</span>
+            </div>
+        </div>
+
+        <div class="nav-section nav-first-section">Main Menu</div>
+        <ul class="nav-links">
+            <li><a href="<%= _ctx %>/DashboardServlet" class="<%= "dashboard".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#9638;</span><span class="nav-lbl">Dashboard</span></a></li>
+            <li><a href="<%= _ctx %>/ViewBooksServlet" class="<%= "books".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#128218;</span><span class="nav-lbl">Smart Book Catalog</span></a></li>
+            <li><a href="<%= _ctx %>/ELibraryServlet" class="<%= "elibrary".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#128196;</span><span class="nav-lbl">E-Library (PDFs)</span></a></li>
+            <li><a href="<%= _ctx %>/AssistantServlet" class="<%= "assistant".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#10024;</span><span class="nav-lbl">AI Library Assistant</span></a></li>
+        </ul>
+
+        <% if (RoleUtil.isStaff(_role)) { %>
+        <div class="nav-section">Circulation</div>
+        <ul class="nav-links">
+            <% if (RoleUtil.canCirculate(_role)) { %>
+            <li><a href="<%= _ctx %>/issueBook.jsp" class="<%= "issue".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#128228;</span><span class="nav-lbl">Issue Book</span></a></li>
+            <li><a href="<%= _ctx %>/returnBook.jsp" class="<%= "return".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#128229;</span><span class="nav-lbl">Return Book</span></a></li>
+            <li><a href="<%= _ctx %>/scanner.jsp" class="<%= "scanner".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#9635;</span><span class="nav-lbl">QR / Barcode Scan</span></a></li>
+            <% } %>
+            <li><a href="<%= _ctx %>/ReservationsServlet" class="<%= "reservations".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#128203;</span><span class="nav-lbl">Reservations</span></a></li>
+            <% if (RoleUtil.canManageMembers(_role)) { %>
+            <li><a href="<%= _ctx %>/ViewStudentsServlet" class="<%= "members".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#128101;</span><span class="nav-lbl">Members</span></a></li>
+            <% } %>
+        </ul>
+        <% } else { %>
+        <div class="nav-section">My Library</div>
+        <ul class="nav-links">
+            <li><a href="<%= _ctx %>/ReservationsServlet" class="<%= "reservations".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#128203;</span><span class="nav-lbl">My Reservations</span></a></li>
+            <li><a href="<%= _ctx %>/FinesServlet" class="<%= "fines".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#8377;</span><span class="nav-lbl">My Fines &amp; Receipts</span></a></li>
+        </ul>
+        <% } %>
+
+        <div class="nav-section">Finance &amp; Analytics</div>
+        <ul class="nav-links">
+            <% if (RoleUtil.canManageFines(_role)) { %>
+            <li><a href="<%= _ctx %>/FinesServlet" class="<%= "fines".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#8377;</span><span class="nav-lbl">Fines &amp; Payments</span></a></li>
+            <% } %>
+            <% if (RoleUtil.canManageInventory(_role)) { %>
+            <li><a href="<%= _ctx %>/InventoryServlet" class="<%= "inventory".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#128230;</span><span class="nav-lbl">Inventory &amp; Suppliers</span></a></li>
+            <% } %>
+            <li><a href="<%= _ctx %>/StatisticsServlet" class="<%= "stats".equals(_activeNav) ? "active" : "" %>"><span class="nav-ico">&#128202;</span><span class="nav-lbl">Reports &amp; Analytics</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="nav-user-card" title="<%= RoleUtil.esc(_fullName) %>">
+                <span class="nav-user-ava">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </span>
+                <div class="nav-lbl nav-user-info">
+                    <strong><%= RoleUtil.esc(_fullName) %></strong>
+                </div>
+            </div>
+            <a href="<%= _ctx %>/logout.jsp" class="nav-signout-btn"><span class="nav-ico">&#9211;</span><span class="nav-signout-lbl">Sign Out</span></a>
+        </div>
+        <button type="button" class="nav-edge-slider" id="navEdgeSlider" onclick="toggleManualNav()" title="Toggle Navigation">&laquo;</button>
+    </aside>
+
+    <div class="main-area">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" onclick="document.getElementById('lmsSidebar').classList.toggle('open')">&#9776;</button>
+                <h1 class="page-title"><%= RoleUtil.esc(_pageTitle) %></h1>
+            </div>
+            <div class="topbar-right">
+                <button type="button" class="day-night-toggle" id="dayNightToggle" onclick="toggleLmsTheme()" aria-label="Toggle Day/Night Theme" title="Switch Day / Night Mode">
+                    <span class="dn-track">
+                        <span class="dn-stars">
+                            <span class="dn-star s1"></span>
+                            <span class="dn-star s2"></span>
+                            <span class="dn-star s3"></span>
+                        </span>
+                        <span class="dn-clouds">
+                            <span class="dn-cloud c1"></span>
+                            <span class="dn-cloud c2"></span>
+                        </span>
+                        <span class="dn-thumb">
+                            <span class="dn-crater cr1"></span>
+                            <span class="dn-crater cr2"></span>
+                        </span>
+                    </span>
+                    <span class="dn-label" id="dnLabel">Night</span>
+                </button>
+                <a href="NotificationsServlet" class="icon-btn">
+                    Alerts
+                    <% if (_unread > 0) { %><span class="notif-badge"><%= _unread %></span><% } %>
+                </a>
+                <div class="user-pill">
+                    <span><%= RoleUtil.esc(_fullName) %></span>
+                    <span class="role-tag"><%= RoleUtil.esc(_role) %></span>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-wrap">
+            <% if (_msg != null && !_msg.isEmpty()) { %>
+                <div class="alert alert-success"><%= RoleUtil.esc(_msg) %></div>
+            <% } %>
+            <% if (_err != null && !_err.isEmpty()) { %>
+                <div class="alert alert-danger"><%= RoleUtil.esc(_err) %></div>
+            <% } %>
