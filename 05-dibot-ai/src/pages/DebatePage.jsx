@@ -1292,9 +1292,6 @@ function DebatePage({ user, onLogout, onStartDebate }) {
                       />
                     </div>
                   </div>
-                  <div className="participant-footer">
-                    <span className="participant-role">OPPONENT</span>
-                  </div>
                 </div>
 
                 {/* VS Divider */}
