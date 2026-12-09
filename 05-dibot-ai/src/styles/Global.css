@@ -744,10 +744,10 @@ footer::before {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 42px !important;
-  height: 38px !important;
-  border-radius: 10px !important;
-  font-size: 1.25rem !important;
+  width: 40px !important;
+  height: 36px !important;
+  border-radius: 9px !important;
+  font-size: 1.18rem !important;
   background: transparent !important;
   border: 1px solid transparent !important;
   box-shadow: none !important;
@@ -2145,9 +2145,9 @@ footer::before {
   }
 
   .footer-content .footer-column:first-child .social-links a {
-    width: 38px !important;
-    height: 36px !important;
-    font-size: 1rem !important;
+    width: 36px !important;
+    height: 34px !important;
+    font-size: 0.95rem !important;
   }
 
   /* Support Column: Far Right + Left Aligned internally */
