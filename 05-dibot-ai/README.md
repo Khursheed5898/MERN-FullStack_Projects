@@ -13,6 +13,10 @@
 
 ---
 
+![DiBot.AI — Live Debate Arena](src/assets/05-dibot-ai.png)
+
+---
+
 ## 📖 Overview
 
 **DiBot.AI** is a transparent, AI-powered debate platform designed to hone critical thinking, logical reasoning, and public speaking skills. Unlike conventional conversational AIs, DiBot.AI **opens the "black box" of AI logic**, giving debaters clear visibility into how arguments are deconstructed, evaluated, and counter-argued in real time.
