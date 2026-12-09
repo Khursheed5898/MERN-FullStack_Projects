@@ -366,7 +366,7 @@ function DebatePage({ user, onLogout, onStartDebate }) {
     }
   }, [replyLang]);
 
-  const toggleVoiceInput = async () => {
+  const toggleVoiceInput = () => {
     // STRICT GUARD: User cannot tap mic while Bot is speaking!
     if (activeSpeaker !== "user" || isProcessingRef.current) return;
 
@@ -400,13 +400,9 @@ function DebatePage({ user, onLogout, onStartDebate }) {
         if (isMobile) setShowLiveTextInput(true);
       }
     } else {
-      try {
-        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-          await navigator.mediaDevices.getUserMedia({ audio: true });
-        }
-      } catch (err) {
-        console.warn("Microphone access permission check:", err);
-      }
+      // Switch back to voice caption mode and start SpeechRecognition synchronously
+      // inside the user click gesture (avoid unclosed getUserMedia streams locking the mic)
+      setShowLiveTextInput(false);
       setTranscript("");
       if (transcriptRef) transcriptRef.current = "";
       setLiveCaption(
@@ -696,11 +692,11 @@ function DebatePage({ user, onLogout, onStartDebate }) {
     window.speechSynthesis.speak(utterance);
   };
 
-  // Auto-scroll captions — scroll only inside caption container, never the whole page
+  // Auto-scroll captions — scroll only inside caption text container, never the whole page or card
   useEffect(() => {
     if (captionEndRef.current) {
-      const captionContainer = captionEndRef.current.closest(".live-caption-box") ||
-        captionEndRef.current.closest(".live-status-bar") ||
+      const captionContainer = captionEndRef.current.closest(".status-hint") ||
+        captionEndRef.current.closest(".live-caption-box") ||
         captionEndRef.current.parentElement;
       if (captionContainer) {
         captionContainer.scrollTop = captionContainer.scrollHeight;
