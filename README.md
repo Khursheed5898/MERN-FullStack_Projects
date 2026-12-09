@@ -10,7 +10,7 @@
 A curated showcase of production-grade **MERN Full-Stack** and **Interactive 3D Web** applications built with React, Node.js, Express, MongoDB, Socket.io, Three.js, and Generative AI APIs.
 
 > **Note for HR & Technical Interviewers:**  
-> To protect proprietary application code while keeping portfolio evaluation effortless, projects **01–04** are hosted in **private repositories** with public architecture summaries and live demos below, while **[`05-dibot-ai`](./05-dibot-ai)** is open directly in this repository as a complete full-stack MERN code sample. Live code walkthroughs of any private project are available upon request during interviews.
+> To protect proprietary application code while keeping portfolio evaluation effortless, projects **01–04** are hosted in **private repositories** with public architecture summaries and live demos below, while **[`05-dibot-ai`](./05-dibot-ai)** and **[`06-LibManager`](./06-LibManager)** are open directly in this repository as complete full-stack code samples. Live code walkthroughs of any private project are available upon request during interviews.
 
 ---
 
@@ -23,6 +23,7 @@ A curated showcase of production-grade **MERN Full-Stack** and **Interactive 3D 
 | **03** | **tech-futuristiQ** *(3D Discovery Hub)* | 🔒 Private Repo | Three.js, Vite 6, Lucide, Modern CSS | Cybernetic 3D web discovery experience featuring custom WebGL particle scenes, responsive transitions, and lightweight 60fps performance | Walkthrough on Request |
 | **04** | **filmy-futuristiQ** *(3D Cinema & IMAX Portal)* | 🔒 Private Repo | React, Three.js, R3F, Tailwind CSS, Vite | Cinema-science breakdown studio across 10 curated playlists with DPR-locked 60fps 3D pedestal rendering and an interactive curved IMAX seat booking & admission pass UI | Walkthrough on Request |
 | **05** | **DiBot.AI** *(Transparent AI Debate Partner)* | 🔓 **Public Code** | React 19, Vite 7, Node.js, Express, MongoDB, Socket.io, JWT, Groq/Gemini | Real-time AI debate arena exposing step-by-step AI reasoning, automatic logical fallacy detection, live pacing/clarity metrics, JWT auth, and Render / AWS EC2 (Nginx + PM2) deployment | [📂 View Code](./05-dibot-ai) |
+| **06** | **LibManager** *(Enterprise Library Management System)* | 🔓 **Public Code** | Java 21, Jakarta EE (Servlets & JSP), JDBC, MySQL 8.0, Apache Tomcat | End-to-end library operations with RBAC auth, barcode copy tracking, circulation/renewals, fines & payments, supplier inventory, e-library, analytics dashboard, and audit logs | [📂 View Code](./06-LibManager) |
 
 ---
 
@@ -56,6 +57,13 @@ A curated showcase of production-grade **MERN Full-Stack** and **Interactive 3D 
 - **Production Ops:** Configured with JWT authentication, BcryptJS hashing, `render.yaml`, and an [AWS EC2 Deployment Guide](./05-dibot-ai/AWS_EC2_Deployment_Guide.md) (Nginx + PM2).
 
 ![05-dibot-ai — Transparent AI Debate Platform](assets/05-dibot-ai.png)
+
+### 06. [`06-LibManager`](./06-LibManager) — Enterprise Library Management System *(Public Code Sample)*
+- **Architecture & Auth:** Classic MVC Java Web Application using **Jakarta EE (Servlets & JSP)**, **JDBC**, and **MySQL 8.0+** (`13`-table schema) with session-based RBAC (`AuthFilter`, `RoleUtil`, `PasswordUtil`).
+- **Core Operations:** Physical copy & barcode tracking (`book_copies`), issue/return/renew circulation, waitlist reservations, barcode/QR scanner lookup, overdue fines & payment receipts, supplier inventory, and digital e-library.
+- **Analytics & Governance:** Real-time Admin & Librarian Dashboard (Day/Night themes), downloadable reports, security audit logs, and built-in Library Assistant.
+
+![06-LibManager — Admin & Librarian Dashboard](assets/06-libmanager.png)
 
 ---
 
