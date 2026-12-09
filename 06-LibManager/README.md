@@ -68,6 +68,8 @@ A full-stack **Java Web Application** built with **Jakarta EE (Servlets & JSP)**
 
 ## Project Structure
 
+![Eclipse Project Structure](src/main/webapp/img/img5.png)
+
 ```text
 06-LibManager/
 ├── database/
