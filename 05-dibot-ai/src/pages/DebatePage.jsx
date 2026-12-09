@@ -634,6 +634,8 @@ function DebatePage({ user, onLogout, onStartDebate }) {
 
     // NATURAL REAL-TIME AUDIO VOICE FLOW CAPTION STREAMER
     let boundaryFired = false;
+    let maxSpokenLen = 0;
+    let fallbackTimer = null;
     setLiveCaption("");
 
     // For Hinglish, bypass character-slicing onboundary to eliminate line-blinking state clashes
@@ -641,9 +643,26 @@ function DebatePage({ user, onLogout, onStartDebate }) {
       utterance.onboundary = (event) => {
         if (event.name === "word" && event.charIndex !== undefined) {
           boundaryFired = true;
-          const spoken = cleanText.slice(0, event.charIndex + (event.charLength || 0));
-          if (spoken) {
-            setLiveCaption(spoken);
+          // Cancel any backup timer/interval immediately so only one streamer drives captions
+          if (fallbackTimer) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = null;
+          }
+          if (captionTimerRef.current) {
+            clearInterval(captionTimerRef.current);
+            captionTimerRef.current = null;
+          }
+          let endIdx = event.charIndex + (event.charLength || 0);
+          if (!event.charLength) {
+            const nextSpace = cleanText.indexOf(" ", event.charIndex);
+            endIdx = nextSpace === -1 ? cleanText.length : nextSpace;
+          }
+          if (endIdx > maxSpokenLen) {
+            maxSpokenLen = endIdx;
+            const spoken = cleanText.slice(0, endIdx);
+            if (spoken) {
+              setLiveCaption(spoken);
+            }
           }
         }
       };
@@ -651,30 +670,43 @@ function DebatePage({ user, onLogout, onStartDebate }) {
 
     utterance.onstart = () => {
       if (captionTimerRef.current) clearInterval(captionTimerRef.current);
-      // Smooth zero-blink word streamer for Hinglish (or backup timer for other engines)
-      setTimeout(() => {
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      // Smooth zero-blink word streamer for Hinglish (or backup timer if engine lacks onboundary)
+      fallbackTimer = setTimeout(() => {
         if (!boundaryFired) {
           const words = cleanText.split(/\s+/).filter(Boolean);
           let currentWordIdx = 0;
-          if (words.length > 0) {
+          if (words.length > 0 && maxSpokenLen === 0) {
+            maxSpokenLen = words[0].length;
             setLiveCaption(words[0]);
             currentWordIdx = 1;
           }
           const baseTempo = replyLang === "hinglish" ? 360 : 290;
           const msPerWord = Math.max(90, Math.floor(baseTempo / (utterance.rate || 1.0)));
           captionTimerRef.current = setInterval(() => {
+            if (boundaryFired) {
+              clearInterval(captionTimerRef.current);
+              captionTimerRef.current = null;
+              return;
+            }
             if (currentWordIdx < words.length) {
               currentWordIdx++;
-              setLiveCaption(words.slice(0, currentWordIdx).join(" "));
+              const nextText = words.slice(0, currentWordIdx).join(" ");
+              if (nextText.length > maxSpokenLen) {
+                maxSpokenLen = nextText.length;
+                setLiveCaption(nextText);
+              }
             } else {
               clearInterval(captionTimerRef.current);
+              captionTimerRef.current = null;
             }
           }, msPerWord);
         }
-      }, replyLang === "hinglish" ? 0 : 300);
+      }, replyLang === "hinglish" ? 0 : 450);
     };
 
     utterance.onend = () => {
+      if (fallbackTimer) clearTimeout(fallbackTimer);
       if (captionTimerRef.current) clearInterval(captionTimerRef.current);
       setLiveCaption(cleanText); // Ensure 100% full text at completion
       if (onComplete) {
@@ -684,6 +716,7 @@ function DebatePage({ user, onLogout, onStartDebate }) {
 
     utterance.onerror = (event) => {
       console.error("Speech Error:", event);
+      if (fallbackTimer) clearTimeout(fallbackTimer);
       if (captionTimerRef.current) clearInterval(captionTimerRef.current);
       setLiveCaption(cleanText);
       if (onComplete) onComplete();
