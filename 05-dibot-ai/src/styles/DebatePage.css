@@ -948,9 +948,9 @@
   transform: translateX(-50%);
   width: 95%;
   max-width: 850px;
-  height: 128px; /* Static height: header + 3-line caption viewport */
-  min-height: 128px;
-  max-height: 128px;
+  height: 156px; /* Static height: header + 4-line caption viewport */
+  min-height: 156px;
+  max-height: 156px;
   flex-shrink: 0;
   background: rgba(15, 23, 42, 0.75);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -993,11 +993,10 @@
   opacity: 0.9;
   flex: 1;
   min-height: 0;
-  max-height: calc(1.5em * 3); /* Show ~3 lines cleanly, then scroll upward */
+  max-height: calc(1.55em * 4); /* Show 4 lines cleanly, then scroll smoothly */
   overflow-y: auto;
-  scroll-behavior: smooth;
   padding-right: 10px;
-  line-height: 1.5;
+  line-height: 1.55;
   position: relative;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
@@ -3540,9 +3539,9 @@
     left: auto !important;
     transform: none !important;
     width: 100% !important;
-    height: 112px !important;
-    min-height: 112px !important;
-    max-height: 112px !important;
+    height: 138px !important;
+    min-height: 138px !important;
+    max-height: 138px !important;
     padding: 10px 12px !important;
     border-radius: 14px !important;
     margin-top: 24px !important;

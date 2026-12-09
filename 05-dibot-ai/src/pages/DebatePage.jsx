@@ -692,16 +692,60 @@ function DebatePage({ user, onLogout, onStartDebate }) {
     window.speechSynthesis.speak(utterance);
   };
 
-  // Auto-scroll captions — scroll only inside caption text container, never the whole page or card
+  // Smooth slow-motion auto-scroll synced with speaking flow after 4th line
+  const captionScrollRafRef = useRef(null);
   useEffect(() => {
-    if (captionEndRef.current) {
-      const captionContainer = captionEndRef.current.closest(".status-hint") ||
-        captionEndRef.current.closest(".live-caption-box") ||
-        captionEndRef.current.parentElement;
-      if (captionContainer) {
-        captionContainer.scrollTop = captionContainer.scrollHeight;
-      }
+    const endEl = captionEndRef.current;
+    if (!endEl) return;
+    const captionContainer =
+      endEl.closest(".status-hint") ||
+      endEl.closest(".live-caption-box") ||
+      endEl.parentElement;
+    if (!captionContainer) return;
+
+    if (captionScrollRafRef.current) {
+      cancelAnimationFrame(captionScrollRafRef.current);
+      captionScrollRafRef.current = null;
     }
+
+    if (!liveCaption) {
+      captionContainer.scrollTop = 0;
+      return;
+    }
+
+    const targetScrollTop = Math.max(
+      0,
+      captionContainer.scrollHeight - captionContainer.clientHeight,
+    );
+    // Do not scroll until text exceeds the 4-line viewport
+    if (targetScrollTop <= 2) return;
+
+    const glideScroll = () => {
+      const current = captionContainer.scrollTop;
+      const latestTarget = Math.max(
+        0,
+        captionContainer.scrollHeight - captionContainer.clientHeight,
+      );
+      const diff = latestTarget - current;
+      if (diff <= 0.5) {
+        captionContainer.scrollTop = latestTarget;
+        captionScrollRafRef.current = null;
+        return;
+      }
+      // Slow-motion natural glide (~5% of remaining distance, capped for steady pace)
+      const step = Math.min(Math.max(diff * 0.055, 0.35), 1.4);
+      captionContainer.scrollTop = current + step;
+      captionScrollRafRef.current = requestAnimationFrame(glideScroll);
+    };
+
+    captionScrollRafRef.current = requestAnimationFrame(glideScroll);
+
+    return () => {
+      if (captionScrollRafRef.current) {
+        cancelAnimationFrame(captionScrollRafRef.current);
+        captionScrollRafRef.current = null;
+      }
+    };
   }, [liveCaption, activeSpeaker]);
 
   const handleLiveTurn = async (userAudioText) => {
