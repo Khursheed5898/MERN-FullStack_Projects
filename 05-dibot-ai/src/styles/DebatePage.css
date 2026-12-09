@@ -943,14 +943,14 @@
 /* Live Status Bar */
 .live-status-bar {
   position: absolute; /* Independent positioning to prevent layout interference */
-  bottom: 2.8rem !important;
+  bottom: 2.2rem !important;
   left: 50%;
   transform: translateX(-50%);
   width: 96%;
   max-width: 900px;
-  height: 178px; /* Static height: header + 4-line larger Georgia caption viewport */
-  min-height: 178px;
-  max-height: 178px;
+  height: 210px; /* Increased static height for caption card */
+  min-height: 210px;
+  max-height: 210px;
   flex-shrink: 0;
   font-family: "Georgia", serif;
   background: rgba(15, 23, 42, 0.75);
@@ -996,7 +996,6 @@
   opacity: 0.92;
   flex: 1;
   min-height: 0;
-  max-height: calc(1.55em * 4); /* Show 4 lines cleanly, then scroll smoothly */
   overflow-y: auto;
   padding-right: 10px;
   line-height: 1.55;
@@ -3542,9 +3541,9 @@
     left: auto !important;
     transform: none !important;
     width: 100% !important;
-    height: 156px !important;
-    min-height: 156px !important;
-    max-height: 156px !important;
+    height: 184px !important;
+    min-height: 184px !important;
+    max-height: 184px !important;
     padding: 12px 14px !important;
     border-radius: 14px !important;
     margin-top: 24px !important;
