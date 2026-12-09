@@ -19,7 +19,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign In - Library Manager 2026</title>
-    <link rel="stylesheet" href="style.css?v=20261206-10">
+    <link rel="stylesheet" href="style.css?v=20261209-02">
 </head>
 <body class="auth-body">
     <div class="login-box">

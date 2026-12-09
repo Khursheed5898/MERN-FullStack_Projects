@@ -6,6 +6,20 @@ A full-stack **Java Web Application** built with **Jakarta EE (Servlets & JSP)**
 
 ---
 
+## UI Showcase & Demo (For HR & Interviewers)
+
+### Admin & Librarian Dashboard (Night Mode)
+![Admin & Librarian Dashboard — Night Mode](src/main/webapp/img/img3.png)
+
+### Smart Book Catalog & Search (Day Mode)
+![Smart Book Catalog — Day Mode](src/main/webapp/img/img4.png)
+
+### Video Walkthroughs (`LibManager1` & `LibManager2`)
+* **`LibManager1.mp4`** — Full end-to-end walkthrough (Login, Dashboard Analytics, Book Catalog, Circulation & QR/Barcode Scan) *(add YouTube / Google Drive / GitHub Release link here)*
+* **`LibManager2.mp4`** — Additional feature walkthrough (Reservations, Fines & Payments, Inventory, E-Library & Day/Night Theme) *(add YouTube / Google Drive / GitHub Release link here)*
+
+---
+
 ## Key Features
 
 ### 1. Authentication & Role-Based Access Control (RBAC)
