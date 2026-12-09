@@ -728,23 +728,26 @@ footer::before {
   font-weight: 700;
 }
 
-/* Shifted UP + Micro Compact Social Links (26px x 26px) */
+/* Balanced Social Links aligned to footer description width */
 .social-links {
   display: flex;
-  gap: 0.5rem !important;
-  margin-top: 0.3rem !important;
+  width: 100%;
+  max-width: 236px;
+  gap: 0.9rem !important;
+  margin-top: 0.85rem !important;
   padding-top: 0 !important;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .social-links a {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 26px !important;
-  height: 26px !important;
-  border-radius: 6px !important;
-  font-size: 0.8rem !important;
+  width: 42px !important;
+  height: 38px !important;
+  border-radius: 10px !important;
+  font-size: 1.05rem !important;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   text-decoration: none;
 }
@@ -755,7 +758,6 @@ footer::before {
   border: 1px solid rgba(255, 255, 255, 0.25) !important;
   color: #ffffff !important;
   box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
-  font-size: 0.8rem !important;
 }
 
 /* YouTube Glass Box */
@@ -764,7 +766,6 @@ footer::before {
   border: 1px solid rgba(255, 0, 0, 0.25) !important;
   color: #ff0000 !important;
   box-shadow: 0 4px 12px rgba(255, 0, 0, 0.15);
-  font-size: 0.74rem !important;
 }
 
 /* Facebook Glass Box */
@@ -773,7 +774,6 @@ footer::before {
   border: 1px solid rgba(24, 119, 242, 0.25) !important;
   color: #1877f2 !important;
   box-shadow: 0 4px 12px rgba(24, 119, 242, 0.15);
-  font-size: 0.8rem !important;
 }
 
 /* LinkedIn Glass Box */
@@ -782,7 +782,6 @@ footer::before {
   border: 1px solid rgba(10, 102, 194, 0.25) !important;
   color: #0a66c2 !important;
   box-shadow: 0 4px 12px rgba(10, 102, 194, 0.15);
-  font-size: 0.78rem !important;
 }
 
 /* Instagram Glass Box */
@@ -791,7 +790,6 @@ footer::before {
   border: 1px solid rgba(228, 64, 95, 0.25) !important;
   color: #e4405f !important;
   box-shadow: 0 4px 12px rgba(228, 64, 95, 0.15);
-  font-size: 0.72rem !important;
 }
 
 .social-links a:hover {
@@ -2146,12 +2144,16 @@ footer::before {
   }
 
   .footer-content .footer-column:first-child .social-links {
-    justify-content: center !important;
-    gap: 0.8rem !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+    max-width: 210px !important;
+    gap: 0.6rem !important;
   }
 
   .footer-content .footer-column:first-child .social-links a {
-    font-size: 1.2rem !important;
+    width: 38px !important;
+    height: 36px !important;
+    font-size: 1rem !important;
   }
 
   /* Support Column: Far Right + Left Aligned internally */
