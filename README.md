@@ -14,10 +14,6 @@ A curated showcase of production-grade **MERN Full-Stack** and **Interactive 3D 
 
 ---
 
-![MERN & 3D Full-Stack Portfolio Overview](assets/mern_portfolio_showcase.png)
-
----
-
 ## 📁 Portfolio Showcase (HR & Interview Summary)
 
 | # | Project Name | Visibility | Tech Stack | Core Engineering & Product Highlights | Access / Demo |
@@ -37,6 +33,8 @@ A curated showcase of production-grade **MERN Full-Stack** and **Interactive 3D 
 - **Backend & Persistence:** Express REST routes (`/api/contact`, `/api/newsletter`, `/api/projects`) backed by MongoDB Mongoose models (`Contact`, `Newsletter`, `Project`).
 - **Live Production:** Deployed at **[khursheed4k.vercel.app](https://khursheed4k.vercel.app)**.
 
+![01-khursheed4k — Interactive Portfolio](assets/01-khursheed.png)
+
 ### 02. `02-futuristiQ-hub` — 3D Tech Ecosystem Hub *(Private)*
 - **Information Architecture:** 20 structured technology & science evolution playlists spanning from *From 0 to Survival of Sapiens* through *Generative/Agentic AI*, *Quantum Computing*, *Space Tech*, and *2050+ Intelligence*.
 - **3D & UX:** React Three Fiber WebGL canvas with orbiting celestial emblems and an instant `Ctrl+K` command palette for concept lookup.
@@ -44,14 +42,20 @@ A curated showcase of production-grade **MERN Full-Stack** and **Interactive 3D 
 ### 03. `03-tech-futuristiQ` — 3D WebGL Discovery Experience *(Private)*
 - **Graphics & Performance:** Built directly on Three.js + Vite 6 with particle systems, modular scene controllers, and cross-browser responsive layouts.
 
+![03-tech-futuristiQ — 3D WebGL Discovery Experience](assets/03-tech-futuristiQ.png)
+
 ### 04. `04-filmy-futuristiQ` — Cinema Breakdown & IMAX Booking Portal *(Private)*
 - **Domain Features:** 10 cinema & astrophysics breakdown tracks contrasting sci-fi tropes with peer-reviewed science, plus a curved IMAX seat selection & digital pass flow.
 - **Optimization:** Hardware-constrained WebGL (`dpr={[1, 1.5]}`) engineered for smooth 60fps playback on mid-tier laptops.
+
+![04-filmy-futuristiQ — Cinema Breakdown & IMAX Booking Portal](assets/04-filmy-futuristiQ.png)
 
 ### 05. [`05-dibot-ai`](./05-dibot-ai) — Transparent AI Debate Platform *(Public Code Sample)*
 - **Real-Time Architecture:** Bi-directional WebSocket debate rooms powered by **Socket.io** + **Express**, paired with **React 19** and **Context API** (`AuthContext`, `DebateContext`).
 - **AI & Analytics:** Integrates **Groq (Llama 3.3 70B)** / **Google Gemini** to render transparent argument claims, counter-evidence, fallacy detection (*Ad Hominem*, *Straw Man*, *False Dilemma*, *Slippery Slope*), and live debate metrics.
 - **Production Ops:** Configured with JWT authentication, BcryptJS hashing, `render.yaml`, and an [AWS EC2 Deployment Guide](./05-dibot-ai/AWS_EC2_Deployment_Guide.md) (Nginx + PM2).
+
+![05-dibot-ai — Transparent AI Debate Platform](assets/05-dibot-ai.png)
 
 ---
 
